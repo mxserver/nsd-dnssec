@@ -26,9 +26,8 @@ RUN wget -q "https://www.nlnetlabs.nl/downloads/nsd/nsd-${NSD_VERSION}.tar.gz" \
 
 RUN ./configure \
       --disable-dnstap \
-      --enable-pie \
-      --enable-relro-now \
-      CFLAGS="-O2 -flto=auto -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -Wformat -Werror=format-security" \
+      CFLAGS="-O2 -flto=auto -fPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -Wformat -Werror=format-security" \
+      LDFLAGS="-Wl,-z,now -Wl,-z,relro" \
  && make -j"$(nproc)" \
  && make install DESTDIR=/out \
  && rm -rf /out/var/run /out/tmp
