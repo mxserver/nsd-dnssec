@@ -1,4 +1,6 @@
-NAME = mxserver/nsd-dnssec:testing
+NAME = nsd-dnssec:test
+
+.PHONY: all all-fast no-build build-no-cache build init fixtures run clean
 
 all: build-no-cache init fixtures run clean
 all-fast: build init fixtures run clean
@@ -29,6 +31,10 @@ init:
 		-v "`pwd`/test/config/db.example.org":/zones/db.example.org \
 		-t $(NAME)
 
+	for c in nsd_unsigned nsd_default; do \
+		timeout 30 sh -c "until docker exec $$c nsd-control status >/dev/null 2>&1; do sleep 1; done" || exit 1; \
+	done
+
 fixtures:
 	docker exec nsd_default keygen example.org
 	docker exec nsd_default signzone example.org
@@ -39,4 +45,3 @@ run:
 clean:
 	docker container stop nsd_unsigned nsd_default || true
 	docker container rm --volumes nsd_unsigned nsd_default || true
-	docker images --quiet --filter=dangling=true | xargs --no-run-if-empty docker rmi
