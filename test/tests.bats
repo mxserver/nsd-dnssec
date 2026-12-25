@@ -44,7 +44,7 @@ load 'test_helper/bats-assert/load'
 }
 
 @test "dig result" {
-  run bash -c "dig example.org @$(docker inspect --format '{{.NetworkSettings.IPAddress}}' nsd_default) | grep -v '^;'"
+  run bash -c "dig example.org @$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' nsd_default) | grep -v '^;'"
   assert_success
   assert_line --index 0 'example.org.		3600	IN	A	10.20.30.40'
   assert_line --index 1 'example.org.		3600	IN	NS	ns1.example.org.'
@@ -54,7 +54,7 @@ load 'test_helper/bats-assert/load'
 }
 
 @test "dig rrsig result" {
-  run bash -c "dig example.org RRSIG @$(docker inspect --format '{{.NetworkSettings.IPAddress}}' nsd_default) | grep -v '^;'"
+  run bash -c "dig example.org RRSIG @$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' nsd_default) | grep -v '^;'"
   assert_success
   assert_line --index 0 --regexp '^example.org.		3600	IN	RRSIG	SOA 14 2 3600 '
   assert_line --index 1 --regexp '^example.org.		3600	IN	RRSIG	A 14 2 3600 '
