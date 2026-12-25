@@ -2,7 +2,7 @@
 
 ![nsd](https://i.imgur.com/tPgkQVB.png "nsd")
 
-Fork of hardware/nsd-dnssec, which is archived.
+Based on harware/nsd-dnssec
 
 ### What is this?
 
@@ -12,21 +12,15 @@ NSD is an authoritative only, high performance, simple and open source name serv
 
 - Lightweight & secure image (no root process)
 - Based on Alpine Linux
-- NSD 4.15.4, built from the release tarball after SHA256 and OpenPGP verification
+- Latest NSD version (4.15.4 - October 21, 2026)
 - ZSK and KSK keys, DS-Records management and zone signature with ldns
 
 ### Build-time variables
 
 - **NSD_VERSION** : version of NSD
-- **NSD_SHA256** : SHA256 hash of the NSD archive
-
-The archive signature is verified with `keys/nlnetlabs-releases-g2.asc`, the
-release key published at <https://nlnetlabs.nl/signing-keys/>.
-
-### Image tags
-
-- `latest` : current master
-- `<NSD version>`, e.g. `4.15.4` : image with that NSD version
+- **GPG_SHORTID** : short gpg key ID
+- **GPG_FINGERPRINT** : fingerprint of signing key
+- **SHA256_HASH** : SHA256 hash of NSD archive
 
 ### Ports
 
@@ -155,7 +149,7 @@ docker run --rm -v `pwd`/conf:/etc/nsd -ti mxserver/nsd-dnssec nsd-checkconf /et
 
 ```yaml
 nsd:
-  image: mxserver/nsd-dnssec:4.15.4
+  image: hardware/nsd-dnssec
   container_name: nsd
   ports:
     - "PUBLIC_IP_ADDRESS:53:53"
