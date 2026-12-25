@@ -2,8 +2,7 @@
 .git/
 .gitignore
 .gitmodules
-.github/
-CHANGELOG.md
+.travis.yml
 Makefile
 README.md
 test/

@@ -1,0 +1,7 @@
+os:
+- linux
+language: shell
+services:
+- docker
+script:
+- make all
