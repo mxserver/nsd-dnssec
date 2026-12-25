@@ -31,7 +31,7 @@ RUN ./configure \
       CFLAGS="-O2 -flto=auto -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -Wformat -Werror=format-security" \
  && make -j"$(nproc)" \
  && make install DESTDIR=/out \
- && rm -rf /out/var/run
+ && rm -rf /out/var/run /out/tmp
 
 
 FROM alpine:3.25
