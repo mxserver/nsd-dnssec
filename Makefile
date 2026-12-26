@@ -29,6 +29,8 @@ init:
 		-v "`pwd`/test/config/db.example.org":/zones/db.example.org \
 		-t $(NAME)
 
+	sleep 5
+
 fixtures:
 	docker exec nsd_default keygen example.org
 	docker exec nsd_default signzone example.org
